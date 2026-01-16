@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guessing-Game</title>
+    <link rel="shortcut icon" href="fav5.png" type="image/x-icon">
+    <link rel="stylesheet" href="guessingGame.css">
+</head>
+<body>
+    <main>
+        <section class="heading">
+            <h1>Guess the Number!</h1>
+            <p>Input a random number between 1 - 10</p>
+        </section>
+        <section class="overall">
+            <div class="firstDiv">
+                <input type="text" placeholder="Enter your guess..." id="guessInput">
+                <button onclick="checkGuess()">Check Guess</button>
+            </div>
+            <div class="secondDiv">
+                <div id="output"></div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+<script>
+
+    let inputTag = document.getElementById('guessInput')
+    let divTag = document.getElementById('output')
+
+    function checkGuess() {
+        let userInput = +inputTag.value.trim()
+        console.log(userInput);
+        let randomNumber = Math.floor(Math.random() * 10)+1
+        console.log(randomNumber);
+
+        if (userInput === randomNumber) {
+            divTag.innerHTML = `You won! Your guess is ${userInput} and the correct number is also ${randomNumber}. Congratulations! \u{1F389}`
+            divTag.style.color = '#39613b'
+            divTag.style.backgroundColor = '#d0ead2'
+            divTag.style.border = '1px solid #90c2a6'
+            divTag.style.borderRadius = '16px'
+            divTag.style.padding = '16px'
+
+        } else if (userInput > 10) {
+            divTag.innerHTML = `Warning\u2757 Your guess is ${userInput} and it is greater than 10. Input a number between the range of 1 - 10.`
+            divTag.style.color = '#892728'
+            divTag.style.backgroundColor = '#f6d2cf'
+            divTag.style.border = '1px solid #ad908d'
+            divTag.style.borderRadius = '16px'
+            divTag.style.padding = '16px'
+        }
+        else {
+            divTag.innerHTML = `Wrong! Your guess is ${userInput} and the correct number is ${randomNumber}. Try again! \u{1F622}` 
+            divTag.style.color = '#892728'
+            divTag.style.backgroundColor = '#f6d2cf'
+            divTag.style.border = '1px solid #ad908d'
+            divTag.style.borderRadius = '16px'
+            divTag.style.padding = '16px'
+        }
+    }
+
+</script>
